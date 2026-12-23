@@ -1,0 +1,8 @@
+[project]
+name = "ann-classification-studio"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["Flask==3.1.3"]
+
+[tool.vercel]
+entrypoint = "deploy:app"
