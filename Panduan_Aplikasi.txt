@@ -1,0 +1,42 @@
+﻿APLIKASI KLASIFIKASI ANN — CDC DIABETES DAN DRY BEAN
+
+JALANKAN DI WINDOWS
+1. Klik dua kali Mulai_Aplikasi.bat. Python 3.8 atau lebih baru diperlukan.
+2. Browser membuka aplikasi. Jika belum terbuka, ketik alamat dari terminal.
+3. Biarkan terminal terbuka saat aplikasi digunakan. Tekan Ctrl+C untuk berhenti.
+
+Dari terminal VS Code, jalankan python app.py --open di folder aplikasi.
+Aplikasi memakai port 8765 jika tersedia dan memilih port lain jika terpakai.
+Untuk memilih port sendiri, misalnya 8766, jalankan python app.py --port 8766 --open.
+Aplikasi dan bobot yang sudah terpasang dapat digunakan offline tanpa pip install.
+
+CARA MEMPREDIKSI
+1. Di beranda, pilih CDC Diabetes atau Dry Bean. Gunakan Beranda jika ingin
+   kembali ke halaman pemilihan model.
+2. Klik Isi contoh atau masukkan data sendiri.
+   CDC memakai 21 fitur. Pilih kategori yang sesuai dan isi nilai BMI serta jumlah hari.
+   Dry Bean memakai 16 pengukuran. Gunakan titik atau koma untuk desimal tanpa pemisah ribuan.
+3. Klik Prediksi. Klik Rincian skor kelas untuk melihat logit dan Softmax.
+
+BOBOT MODEL
+Folder models berisi model_cdc.json dan model_dry_bean.json, hasil pelatihan ulang
+dua notebook final dengan dataset dari Dataset.zip. Aplikasi memuat keduanya otomatis.
+Arsitektur CDC 21–16–16–2 dan Dry Bean 16–32–32–7 mengikuti notebook final.
+Untuk CDC, pelatihan ulang lokal memilih ambang 0,65. Output notebook final
+mencatat 0,63. Untuk memakai bobot yang persis sama dengan pelatihan awal,
+ekspor dari sesi Colab atau checkpoint .pt asli.
+
+Untuk memasang bobot lain, klik Pilih file JSON pada model yang sesuai.
+Gunakan skrip di folder notebooks pada sel terakhir notebook yang sudah selesai
+dilatih. Folder itu juga memuat salinan notebook final yang sudah dilengkapi
+sel ekspor. Aplikasi menyimpan JSON yang valid ke folder models secara otomatis.
+
+STRUKTUR FOLDER
+- Mulai_Aplikasi.bat dan app.py menjalankan aplikasi lokal.
+- web berisi halaman, gaya, JavaScript, dan aset.
+- models berisi bobot dan definisi isian formulir.
+- notebooks berisi notebook CDC Diabetes dan Dry Bean beserta skrip ekspor JSON.
+
+Model CDC mengklasifikasikan data survei BRFSS 2015 dari indikator kesehatan
+dan kebiasaan responden. Model Dry Bean mengklasifikasikan tujuh varietas
+kacang kering dari fitur ukuran dan bentuk biji.
