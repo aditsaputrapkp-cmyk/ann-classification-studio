@@ -1,0 +1,397 @@
+{
+  "cdc": {
+    "features": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "example": [
+      1.0,
+      1.0,
+      1.0,
+      26.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      3.0,
+      30.0,
+      0.0,
+      1.0,
+      0.0,
+      8.0,
+      6.0,
+      5.0
+    ],
+    "label": "1",
+    "title": "CDC Diabetes",
+    "groups": {
+      "health": "Kesehatan",
+      "habits": "Kebiasaan dan akses layanan",
+      "profile": "Profil responden"
+    },
+    "inputs": {
+      "HighBP": {
+        "label": "Tekanan darah tinggi",
+        "group": "health",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "HighChol": {
+        "label": "Kolesterol tinggi",
+        "group": "health",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "CholCheck": {
+        "label": "Cek kolesterol dalam 5 tahun terakhir",
+        "group": "habits",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "BMI": {
+        "label": "Indeks massa tubuh (BMI)",
+        "group": "health",
+        "hint": "Nilai BMI sebelum standardisasi.",
+        "min": 1
+      },
+      "Smoker": {
+        "label": "Pernah merokok 100 batang atau lebih",
+        "group": "habits",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "Stroke": {
+        "label": "Riwayat stroke",
+        "group": "health",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "HeartDiseaseorAttack": {
+        "label": "Penyakit atau serangan jantung",
+        "group": "health",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "PhysActivity": {
+        "label": "Aktivitas fisik dalam 30 hari terakhir",
+        "group": "habits",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "Fruits": {
+        "label": "Konsumsi buah setiap hari",
+        "group": "habits",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "Veggies": {
+        "label": "Konsumsi sayur setiap hari",
+        "group": "habits",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "HvyAlcoholConsump": {
+        "label": "Konsumsi alkohol berat",
+        "group": "habits",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "AnyHealthcare": {
+        "label": "Memiliki jaminan kesehatan",
+        "group": "habits",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "NoDocbcCost": {
+        "label": "Tidak berobat karena biaya",
+        "group": "habits",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "GenHlth": {
+        "label": "Kondisi kesehatan umum",
+        "group": "health",
+        "options": [
+          "Prima (terbaik)",
+          "Sangat baik",
+          "Baik",
+          "Cukup",
+          "Buruk"
+        ],
+        "min": 1
+      },
+      "MentHlth": {
+        "label": "Hari dengan kesehatan mental buruk",
+        "group": "health",
+        "hint": "Dalam 30 hari terakhir.",
+        "min": 0,
+        "max": 30,
+        "integer": true
+      },
+      "PhysHlth": {
+        "label": "Hari dengan kesehatan fisik buruk",
+        "group": "health",
+        "hint": "Dalam 30 hari terakhir.",
+        "min": 0,
+        "max": 30,
+        "integer": true
+      },
+      "DiffWalk": {
+        "label": "Kesulitan berjalan atau naik tangga",
+        "group": "health",
+        "options": [
+          "Tidak",
+          "Ya"
+        ],
+        "min": 0
+      },
+      "Sex": {
+        "label": "Jenis kelamin",
+        "group": "profile",
+        "options": [
+          "Perempuan",
+          "Laki-laki"
+        ],
+        "min": 0
+      },
+      "Age": {
+        "label": "Kelompok usia",
+        "group": "profile",
+        "options": [
+          "18–24",
+          "25–29",
+          "30–34",
+          "35–39",
+          "40–44",
+          "45–49",
+          "50–54",
+          "55–59",
+          "60–64",
+          "65–69",
+          "70–74",
+          "75–79",
+          "80 ke atas"
+        ],
+        "min": 1
+      },
+      "Education": {
+        "label": "Pendidikan terakhir",
+        "group": "profile",
+        "options": [
+          "Tidak sekolah atau TK",
+          "Kelas 1–8",
+          "Kelas 9–11",
+          "Lulus SMA atau setara",
+          "Perguruan tinggi 1–3 tahun",
+          "Perguruan tinggi 4+ tahun"
+        ],
+        "min": 1
+      },
+      "Income": {
+        "label": "Pendapatan rumah tangga",
+        "group": "profile",
+        "options": [
+          "< US$10.000",
+          "US$10.000–14.999",
+          "US$15.000–19.999",
+          "US$20.000–24.999",
+          "US$25.000–34.999",
+          "US$35.000–49.999",
+          "US$50.000–74.999",
+          "≥ US$75.000"
+        ],
+        "min": 1
+      }
+    }
+  },
+  "bean": {
+    "features": [
+      "Area",
+      "Perimeter",
+      "MajorAxisLength",
+      "MinorAxisLength",
+      "AspectRation",
+      "Eccentricity",
+      "ConvexArea",
+      "EquivDiameter",
+      "Extent",
+      "Solidity",
+      "roundness",
+      "Compactness",
+      "ShapeFactor1",
+      "ShapeFactor2",
+      "ShapeFactor3",
+      "ShapeFactor4"
+    ],
+    "example": [
+      31074.0,
+      653.6999999999999,
+      238.90377378665616,
+      165.7617100423294,
+      1.441248245602974,
+      0.7201263066881459,
+      31423.0,
+      198.90863634618898,
+      0.7588278388278388,
+      0.9888934856633675,
+      0.9137976892191421,
+      0.8325889256308555,
+      0.007688220820835945,
+      0.0022789150227207,
+      0.6932043190831421,
+      0.9990795087229827
+    ],
+    "label": "DERMASON",
+    "title": "Dry Bean",
+    "groups": {
+      "dimensions": "Ukuran biji",
+      "shape": "Bentuk dan rasio",
+      "factors": "Faktor bentuk"
+    },
+    "inputs": {
+      "Area": {
+        "label": "Luas",
+        "group": "dimensions",
+        "hint": "Luas siluet dalam piksel.",
+        "min": 0
+      },
+      "Perimeter": {
+        "label": "Keliling",
+        "group": "dimensions",
+        "hint": "Panjang tepi siluet.",
+        "min": 0
+      },
+      "MajorAxisLength": {
+        "label": "Panjang sumbu mayor",
+        "group": "dimensions",
+        "min": 0
+      },
+      "MinorAxisLength": {
+        "label": "Panjang sumbu minor",
+        "group": "dimensions",
+        "min": 0
+      },
+      "AspectRation": {
+        "label": "Rasio aspek",
+        "group": "shape",
+        "hint": "Perbandingan sumbu mayor dan minor.",
+        "min": 0
+      },
+      "Eccentricity": {
+        "label": "Eksentrisitas",
+        "group": "shape",
+        "min": 0
+      },
+      "ConvexArea": {
+        "label": "Luas selubung cembung",
+        "group": "dimensions",
+        "min": 0
+      },
+      "EquivDiameter": {
+        "label": "Diameter ekuivalen",
+        "group": "dimensions",
+        "min": 0
+      },
+      "Extent": {
+        "label": "Rasio terhadap kotak pembatas",
+        "group": "shape",
+        "min": 0
+      },
+      "Solidity": {
+        "label": "Rasio terhadap selubung cembung",
+        "group": "shape",
+        "min": 0
+      },
+      "roundness": {
+        "label": "Kebulatan",
+        "group": "shape",
+        "min": 0
+      },
+      "Compactness": {
+        "label": "Kekompakan",
+        "group": "shape",
+        "min": 0
+      },
+      "ShapeFactor1": {
+        "label": "Faktor bentuk 1",
+        "group": "factors",
+        "min": 0
+      },
+      "ShapeFactor2": {
+        "label": "Faktor bentuk 2",
+        "group": "factors",
+        "min": 0
+      },
+      "ShapeFactor3": {
+        "label": "Faktor bentuk 3",
+        "group": "factors",
+        "min": 0
+      },
+      "ShapeFactor4": {
+        "label": "Faktor bentuk 4",
+        "group": "factors",
+        "min": 0
+      }
+    }
+  }
+}
