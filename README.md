@@ -21,8 +21,18 @@ Pilih model di beranda. Klik **Isi contoh** atau masukkan data, lalu klik **Pred
 
 ## Menjalankan di hosting
 
-Gunakan layanan Python seperti Render. Repo ini menyertakan konfigurasi Blueprint.
-Jika mengatur Web Service secara manual, gunakan perintah berikut.
+### Vercel
+
+Impor repo ini sebagai proyek Flask dari branch `main`. Gunakan root repository
+sebagai **Root Directory** dan biarkan pengaturan Build Command serta Output
+Directory mengikuti preset. `vercel.json` dan `pyproject.toml` menunjuk ke
+`deploy:app`, sehingga Vercel dapat melayani beranda dan API prediksi.
+Setelah deploy berstatus Ready, buka domain produksi atau cek `/healthz`.
+
+### Render
+
+Repo juga menyertakan konfigurasi Blueprint. Untuk mengatur Web Service secara
+manual di Render, gunakan pengaturan berikut.
 
 | Pengaturan | Nilai |
 | --- | --- |
