@@ -1,0 +1,30 @@
+# Lingkungan Python dan cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Notebook dan hasil pelatihan
+.ipynb_checkpoints/
+hasil_cdc/
+hasil_dry_bean/
+*.pt
+*.pth
+/model_cdc.json
+/model_dry_bean.json
+/notebooks/model_cdc.json
+/notebooks/model_dry_bean.json
+
+# Dataset mentah dan konfigurasi lokal
+Dataset.zip
+diabetes_binary_health_indicators_BRFSS2015.csv
+Dry_Bean_Dataset.xlsx
+.env
+.env.*
+!.env.example
+
+# File editor dan sistem operasi
+.vscode/
+.DS_Store
+Thumbs.db
