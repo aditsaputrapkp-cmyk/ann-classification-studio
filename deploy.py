@@ -3,12 +3,12 @@
 import os
 
 from flask import Flask, Response, jsonify, request
-from waitress import serve
 
 from app import ASSETS, MODEL_FILES, WEB_DIR, configuration, load_model, model_status, predict
 
 MAX_REQUEST_SIZE = 16_384
-application = Flask(__name__, static_folder=None)
+app = Flask(__name__, static_folder=None)
+application = app
 application.config["MAX_CONTENT_LENGTH"] = MAX_REQUEST_SIZE
 models = {kind: load_model(kind) for kind in MODEL_FILES}
 for kind, model in models.items():
@@ -77,5 +77,7 @@ def handle_large_request(_error):
 
 
 if __name__ == "__main__":
+    from waitress import serve
+
     port = int(os.environ.get("PORT", "8000"))
     serve(application, host="0.0.0.0", port=port, max_request_body_size=MAX_REQUEST_SIZE)
