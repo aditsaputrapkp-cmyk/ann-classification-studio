@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Klasifikasi ANN</title>
+  <link rel="icon" type="image/webp" href="/assets/cdc-heart.webp">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/scene.js" defer></script>
+  <script src="/interface.js" defer></script>
+</head>
+<body data-theme="home" data-background-motion="off">
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="page-motif" aria-hidden="true"></div>
+  <main class="layout">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Beranda Klasifikasi ANN"><i class="brand-icon" aria-hidden="true"></i> Klasifikasi ANN</a>
+      <button type="button" id="background-toggle" class="background-toggle" hidden></button>
+      <nav class="model-nav" id="model-nav" aria-label="Navigasi model" hidden>
+        <a href="#home">Beranda</a>
+        <button type="button" data-model="cdc" aria-pressed="true" disabled>
+          <i class="tab-icon heart-icon" aria-hidden="true"></i> CDC Diabetes
+        </button>
+        <button type="button" data-model="bean" aria-pressed="false" disabled>
+          <i class="tab-icon bean-icon" aria-hidden="true"></i> Dry Bean
+        </button>
+      </nav>
+    </header>
+
+    <noscript><p class="notice error">Aktifkan JavaScript untuk menggunakan formulir.</p></noscript>
+    <p class="notice" id="startup" role="status">Memuat aplikasi. Jika halaman dibuka dari berkas, jalankan Mulai_Aplikasi.bat untuk membuka server lokal.</p>
+
+    <section class="landing" id="landing" aria-labelledby="landing-title" hidden>
+      <header class="landing-heading">
+        <div class="landing-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="landing-copy">
+          <h1 id="landing-title" tabindex="-1">Pilih model <em>klasifikasi</em></h1>
+          <p>Masukkan fitur untuk menjalankan prediksi jaringan saraf dan melihat skor setiap kelas.</p>
+        </div>
+      </header>
+      <div class="model-cards">
+        <a class="model-card cdc-card" href="#cdc-diabetes" aria-labelledby="card-cdc-title">
+          <div class="model-card-content">
+            <h2 id="card-cdc-title">CDC Diabetes</h2>
+            <p>Klasifikasi data responden dari indikator kesehatan dan kebiasaan sehari-hari.</p>
+            <div class="model-card-footer">
+              <span>21 fitur &middot; 2 kelas</span>
+              <strong>Buka model <i aria-hidden="true"></i></strong>
+            </div>
+          </div>
+          <div class="model-card-media"><img src="/assets/cdc-heart.webp" width="1536" height="1024" alt=""></div>
+        </a>
+        <a class="model-card bean-card" href="#dry-bean" aria-labelledby="card-bean-title">
+          <div class="model-card-content">
+            <h2 id="card-bean-title">Dry Bean</h2>
+            <p>Identifikasi varietas kacang kering dari ukuran dan bentuk bijinya.</p>
+            <div class="model-card-footer">
+              <span>16 fitur &middot; 7 kelas</span>
+              <strong>Buka model <i aria-hidden="true"></i></strong>
+            </div>
+          </div>
+          <div class="model-card-media"><img src="/assets/dry-bean.webp" width="1536" height="1024" alt=""></div>
+        </a>
+      </div>
+    </section>
+
+    <div id="workspace" hidden>
+      <section class="hero" aria-labelledby="model-title">
+        <div class="hero-content">
+          <h1 id="model-title" tabindex="-1">CDC Diabetes</h1>
+          <p id="model-description"></p>
+          <dl class="model-facts">
+            <div><dt>Fitur input</dt><dd id="model-features"></dd></div>
+            <div><dt>Kelas</dt><dd id="model-classes"></dd></div>
+            <div><dt>Arsitektur</dt><dd id="architecture"></dd></div>
+          </dl>
+        </div>
+        <div class="hero-art">
+          <div class="hero-halo" aria-hidden="true"><span></span></div>
+          <img id="art-cdc" src="/assets/cdc-heart.webp" width="1536" height="1024" alt="" aria-hidden="true">
+          <img id="art-bean" src="/assets/dry-bean.webp" width="1536" height="1024" alt="" aria-hidden="true" hidden>
+          <canvas id="model-scene" tabindex="0" aria-label="Ilustrasi 3D. Gunakan tombol panah untuk memutar objek." hidden></canvas>
+          <p class="scene-hint">Seret untuk memutar</p>
+          <button type="button" class="motion-toggle" id="motion-toggle" hidden></button>
+        </div>
+      </section>
+
+      <div class="dashboard">
+        <section class="card form-card" aria-labelledby="form-title">
+          <div class="form-masthead">
+            <div class="card-heading">
+              <div>
+                <h2 id="form-title">Data input</h2>
+                <p id="form-description"></p>
+              </div>
+              <button type="button" id="fill" class="secondary">Isi contoh</button>
+            </div>
+            <div class="input-progress">
+              <progress id="input-progress" aria-label="Kemajuan pengisian fitur" value="0"></progress>
+              <span id="input-count"></span>
+            </div>
+          </div>
+          <form id="form" novalidate>
+            <nav id="input-groups" class="input-groups" aria-label="Kelompok isian"></nav>
+            <div id="fields"></div>
+            <div class="form-actions">
+              <p id="form-status" class="status" role="status"></p>
+              <div class="buttons">
+                <button type="button" id="clear" class="secondary">Kosongkan</button>
+                <button type="button" class="primary" id="next-group">Lanjut</button>
+                <button type="submit" class="primary" id="predict" disabled>Prediksi</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <aside class="sidebar" aria-label="Hasil dan bobot model">
+          <section class="card result-card" aria-labelledby="result-title">
+            <h2 id="result-title">Hasil prediksi</h2>
+            <div id="result" aria-live="polite" aria-atomic="true">
+              <p class="placeholder">Klik Prediksi untuk melihat kelas dan skor model.</p>
+            </div>
+            <details id="scores-wrap" hidden>
+              <summary>Rincian skor kelas</summary>
+              <table class="scores">
+                <thead><tr><th scope="col">Kelas</th><th scope="col">Logit</th><th scope="col">Softmax</th></tr></thead>
+                <tbody id="scores"></tbody>
+              </table>
+            </details>
+          </section>
+
+          <section class="card weights-card" aria-labelledby="weights-title">
+            <h2 id="weights-title">Bobot model</h2>
+            <p id="model-status" class="notice" role="status"></p>
+            <div class="file-control">
+              <input type="file" id="model-file" accept=".json,application/json" aria-describedby="file-hint">
+              <label class="file-label secondary" for="model-file">Pilih file JSON</label>
+              <p class="file-hint" id="file-hint"></p>
+            </div>
+            <details class="export">
+              <summary>Ekspor bobot dari Colab</summary>
+              <p>Tambahkan kode ini ke sel terakhir notebook final setelah model selesai dilatih.</p>
+              <pre id="export-code" tabindex="0"></pre>
+              <button type="button" id="copy" class="secondary">Salin kode ekspor</button>
+              <p id="copy-note" class="status" role="status"></p>
+            </details>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
